@@ -1,0 +1,50 @@
+{
+  "name": "mcp-server-hn",
+  "version": "0.1.0",
+  "description": "MCP server exposing Hacker News as 4 tools (top_stories, get_item, user_profile, search). Drop-in for Claude Desktop and any MCP client.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mcp-server-hn": "dist/main.js"
+  },
+  "main": "dist/main.js",
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/main.js",
+    "start": "node dist/main.js",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "anthropic",
+    "hacker-news",
+    "hn",
+    "llm",
+    "ai",
+    "tools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/richmond218/mcp-server-hn"
+  },
+  "homepage": "https://github.com/richmond218/mcp-server-hn",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
